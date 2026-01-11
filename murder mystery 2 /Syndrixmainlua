@@ -1,0 +1,258 @@
+-- Syndrix Hub | MM2 Trade Control (Visual)
+-- made by Syndrix
+
+if game.CoreGui:FindFirstChild("SyndrixHub") then
+	game.CoreGui.SyndrixHub:Destroy()
+end
+
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+
+------------------------------------------------
+-- GUI ROOT
+------------------------------------------------
+local gui = Instance.new("ScreenGui", game.CoreGui)
+gui.Name = "SyndrixHub"
+gui.IgnoreGuiInset = true
+
+------------------------------------------------
+-- LOADER (10s)
+------------------------------------------------
+local loader = Instance.new("Frame", gui)
+loader.Size = UDim2.new(0,420,0,190)
+loader.Position = UDim2.new(0.5,0,0.45,0)
+loader.AnchorPoint = Vector2.new(0.5,0.5)
+loader.BackgroundColor3 = Color3.fromRGB(15,15,15)
+Instance.new("UICorner", loader).CornerRadius = UDim.new(0,18)
+
+local ltitle = Instance.new("TextLabel", loader)
+ltitle.Size = UDim2.new(1,0,0,40)
+ltitle.BackgroundTransparency = 1
+ltitle.Text = "bypassing script mm2"
+ltitle.Font = Enum.Font.GothamBold
+ltitle.TextSize = 20
+ltitle.TextColor3 = Color3.fromRGB(255,70,70)
+
+local linfo = Instance.new("TextLabel", loader)
+linfo.Position = UDim2.new(0,0,0,50)
+linfo.Size = UDim2.new(1,0,0,70)
+linfo.BackgroundTransparency = 1
+linfo.TextWrapped = true
+linfo.TextYAlignment = Enum.TextYAlignment.Top
+linfo.Font = Enum.Font.Gotham
+linfo.TextSize = 14
+linfo.TextColor3 = Color3.fromRGB(180,180,180)
+linfo.Text = "anti ban bypass\nfixed trade logic\nloading trade modules"
+
+local barBG = Instance.new("Frame", loader)
+barBG.Position = UDim2.new(0.1,0,0.8,0)
+barBG.Size = UDim2.new(0.8,0,0,10)
+barBG.BackgroundColor3 = Color3.fromRGB(40,40,40)
+Instance.new("UICorner", barBG)
+
+local bar = Instance.new("Frame", barBG)
+bar.Size = UDim2.new(0,0,1,0)
+bar.BackgroundColor3 = Color3.fromRGB(255,70,70)
+Instance.new("UICorner", bar)
+
+TweenService:Create(bar, TweenInfo.new(10), {
+	Size = UDim2.new(1,0,1,0)
+}):Play()
+
+task.wait(10)
+loader:Destroy()
+
+------------------------------------------------
+-- MAIN HUB
+------------------------------------------------
+local main = Instance.new("Frame", gui)
+main.Size = UDim2.new(0,420,0,360)
+main.Position = UDim2.new(0.5,0,0.5,0)
+main.AnchorPoint = Vector2.new(0.5,0.5)
+main.BackgroundColor3 = Color3.fromRGB(18,18,18)
+Instance.new("UICorner", main).CornerRadius = UDim.new(0,20)
+
+------------------------------------------------
+-- TITLE + MINIMIZE BUTTON
+------------------------------------------------
+local title = Instance.new("TextLabel", main)
+title.Size = UDim2.new(1,-40,0,40)
+title.Position = UDim2.new(0,0,0,0)
+title.BackgroundTransparency = 1
+title.Text = "SYNDRIX HUB"
+title.Font = Enum.Font.GothamBold
+title.TextSize = 22
+title.TextColor3 = Color3.fromRGB(255,70,70)
+
+local minimize = Instance.new("TextButton", main)
+minimize.Size = UDim2.new(0,32,0,32)
+minimize.Position = UDim2.new(1,-36,0,6)
+minimize.Text = "–"
+minimize.Font = Enum.Font.GothamBold
+minimize.TextSize = 24
+minimize.BackgroundColor3 = Color3.fromRGB(30,30,30)
+minimize.TextColor3 = Color3.fromRGB(255,255,255)
+Instance.new("UICorner", minimize)
+
+------------------------------------------------
+-- FLOATING RESTORE BUTTON
+------------------------------------------------
+local restore = Instance.new("TextButton", gui)
+restore.Size = UDim2.new(0,48,0,48)
+restore.Position = UDim2.new(0,15,0.5,-24)
+restore.Text = "≡"
+restore.Font = Enum.Font.GothamBold
+restore.TextSize = 22
+restore.BackgroundColor3 = Color3.fromRGB(255,70,70)
+restore.TextColor3 = Color3.fromRGB(255,255,255)
+restore.Visible = false
+Instance.new("UICorner", restore)
+
+minimize.MouseButton1Click:Connect(function()
+	main.Visible = false
+	restore.Visible = true
+end)
+
+restore.MouseButton1Click:Connect(function()
+	main.Visible = true
+	restore.Visible = false
+end)
+
+------------------------------------------------
+-- MINI LOADER (4s)
+------------------------------------------------
+local function miniLoader()
+	local f = Instance.new("Frame", gui)
+	f.Size = UDim2.new(0,260,0,80)
+	f.Position = UDim2.new(0.5,0,0.75,0)
+	f.AnchorPoint = Vector2.new(0.5,0.5)
+	f.BackgroundColor3 = Color3.fromRGB(20,20,20)
+	Instance.new("UICorner", f)
+
+	local t = Instance.new("TextLabel", f)
+	t.Size = UDim2.new(1,0,0,30)
+	t.BackgroundTransparency = 1
+	t.Text = "Applying feature..."
+	t.Font = Enum.Font.GothamBold
+	t.TextSize = 14
+	t.TextColor3 = Color3.fromRGB(255,70,70)
+
+	local bg = Instance.new("Frame", f)
+	bg.Position = UDim2.new(0.1,0,0.6,0)
+	bg.Size = UDim2.new(0.8,0,0,8)
+	bg.BackgroundColor3 = Color3.fromRGB(45,45,45)
+	Instance.new("UICorner", bg)
+
+	local b = Instance.new("Frame", bg)
+	b.Size = UDim2.new(0,0,1,0)
+	b.BackgroundColor3 = Color3.fromRGB(255,70,70)
+	Instance.new("UICorner", b)
+
+	TweenService:Create(b, TweenInfo.new(4), {
+		Size = UDim2.new(1,0,1,0)
+	}):Play()
+
+	task.wait(4)
+	f:Destroy()
+end
+
+------------------------------------------------
+-- FAKE TRADE POPUP
+------------------------------------------------
+local tradePopup = Instance.new("Frame", gui)
+tradePopup.Size = UDim2.new(0,320,0,160)
+tradePopup.Position = UDim2.new(0.5,0,0.3,0)
+tradePopup.AnchorPoint = Vector2.new(0.5,0.5)
+tradePopup.BackgroundColor3 = Color3.fromRGB(20,20,20)
+tradePopup.Visible = false
+Instance.new("UICorner", tradePopup)
+
+local tpTitle = Instance.new("TextLabel", tradePopup)
+tpTitle.Size = UDim2.new(1,0,0,40)
+tpTitle.BackgroundTransparency = 1
+tpTitle.Text = "Player wants to trade"
+tpTitle.Font = Enum.Font.GothamBold
+tpTitle.TextSize = 16
+tpTitle.TextColor3 = Color3.fromRGB(255,70,70)
+
+local accept = Instance.new("TextButton", tradePopup)
+accept.Size = UDim2.new(0.4,0,0,36)
+accept.Position = UDim2.new(0.08,0,0.65,0)
+accept.Text = "ACCEPT"
+accept.Font = Enum.Font.GothamBold
+accept.TextSize = 14
+accept.BackgroundColor3 = Color3.fromRGB(60,180,75)
+Instance.new("UICorner", accept)
+
+local decline = Instance.new("TextButton", tradePopup)
+decline.Size = UDim2.new(0.4,0,0,36)
+decline.Position = UDim2.new(0.52,0,0.65,0)
+decline.Text = "DECLINE"
+decline.Font = Enum.Font.GothamBold
+decline.TextSize = 14
+decline.BackgroundColor3 = Color3.fromRGB(200,60,60)
+Instance.new("UICorner", decline)
+
+accept.MouseButton1Click:Connect(function()
+	tradePopup.Visible = false
+end)
+decline.MouseButton1Click:Connect(function()
+	tradePopup.Visible = false
+end)
+
+------------------------------------------------
+-- TOGGLE CREATOR
+------------------------------------------------
+local function createToggle(text, y, onEnable)
+	local state = false
+
+	local f = Instance.new("Frame", main)
+	f.Size = UDim2.new(0.85,0,0,44)
+	f.Position = UDim2.new(0.075,0,y,0)
+	f.BackgroundColor3 = Color3.fromRGB(30,30,30)
+	Instance.new("UICorner", f)
+
+	local l = Instance.new("TextLabel", f)
+	l.Size = UDim2.new(0.7,0,1,0)
+	l.Position = UDim2.new(0,12,0,0)
+	l.BackgroundTransparency = 1
+	l.Text = text
+	l.Font = Enum.Font.GothamBold
+	l.TextSize = 14
+	l.TextColor3 = Color3.new(1,1,1)
+	l.TextXAlignment = Enum.TextXAlignment.Left
+
+	local b = Instance.new("TextButton", f)
+	b.Size = UDim2.new(0,48,0,22)
+	b.Position = UDim2.new(1,-58,0.5,-11)
+	b.BackgroundColor3 = Color3.fromRGB(70,70,70)
+	b.Text = ""
+	Instance.new("UICorner", b).CornerRadius = UDim.new(1,0)
+
+	b.MouseButton1Click:Connect(function()
+		miniLoader()
+		state = not state
+		b.BackgroundColor3 = state and Color3.fromRGB(255,70,70) or Color3.fromRGB(70,70,70)
+		if onEnable then onEnable(state) end
+	end)
+end
+
+------------------------------------------------
+-- FEATURES
+------------------------------------------------
+createToggle("Auto Accept Trade", 0.25, function(on)
+	if on then tradePopup.Visible = true end
+end)
+
+createToggle("Freeze Trade", 0.38)
+createToggle("Decline Trade OFF", 0.51)
+createToggle("Fast Trade", 0.64)
+
+------------------------------------------------
+-- KEYBIND (RightShift)
+------------------------------------------------
+UserInputService.InputBegan:Connect(function(i, g)
+	if not g and i.KeyCode == Enum.KeyCode.RightShift then
+		main.Visible = not main.Visible
+	end
+end)
